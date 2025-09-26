@@ -1,0 +1,225 @@
+/* Definições de animação */
+@keyframes flutuar {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes girar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Estilos Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    background-image: url('./img/fundo.jpg') !important;
+    background-repeat: no-repeat;
+    background-size: cover;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+}
+
+/* Estilos de Imagens - Layout Base (Desktop) */
+.img1 img {
+    width: 15.6vw;
+    height: auto;
+    margin-bottom: 1.56vw;
+}
+
+.img2 img {
+    width: 10.15vw;
+    height: auto;
+    position: absolute;
+    z-index: 10;
+    top: 11.89vh;
+    left: 40.53vw;
+    transform: rotate(-40deg);
+}
+
+.img_globo img {
+    width: 19.53vw;
+    height: auto;
+    position: absolute;
+    z-index: 10;
+    top: -3.9vh;
+    right: 26.17vw;
+    animation: flutuar 3s infinite ease-in-out;
+}
+
+.img_baloes img {
+    width: 19.53vw;
+    height: auto;
+    position: absolute;
+    z-index: 10;
+    top: 53.43vh;
+    left: 24.95vw;
+    animation: flutuar 3s infinite ease-in-out;
+    animation-delay: 0.7s;
+    transform: rotate(-40deg);
+}
+
+.crianca img {
+    width: 15.6vw;
+    height: auto;
+    position: absolute;
+    z-index: 10;
+    top: .17vh;
+    left: 29.68vw;
+}
+
+.crianca_1 img {
+    width: 14.06vw;
+    height: auto;
+    position: absolute;
+    z-index: 10;
+    top: 67.34vh;
+    right: 31.25vw;
+}
+
+.laco img {
+    width: 3.125vw;
+    height: auto;
+    position: absolute;
+    z-index: 10;
+    top: 1.17vh;
+    left: 36.32vw;
+    transform: rotate(-20deg);
+}
+
+.balao_idade img {
+    width: 23.43vw;
+    height: auto;
+    position: absolute;
+    z-index: 10;
+    top: 35.62vh;
+    left: 54.59vw;
+    animation: flutuar 3s infinite ease-in-out;
+    animation-delay: 0.5s;
+    transform: rotate(25deg);
+}
+
+.balao_brilho img {
+    width: 7.81vw;
+    height: auto;
+    position: absolute;
+    z-index: 10;
+    top: 39.53vh;
+    left: 35.06vw;
+    animation: flutuar 3s infinite ease-in-out;
+    animation-delay: 0.1s;
+    transform: rotate(25deg);
+}
+
+/* Estilos de Texto e Botões - Responsivo */
+.texto {
+    font-size: 2.34vw;
+    font-weight: bold;
+    color: rgba(255, 53, 120, 0.945);
+    text-align: center;
+    text-shadow: 2px 2px 4px rgb(212, 7, 219);
+}
+
+.texto1 {
+    font-size: 1.95vw;
+    font-weight: bold;
+    color: rgba(255, 53, 120, 0.945);
+    text-align: center;
+    text-shadow: 2px 2px 4px rgb(212, 7, 219);
+}
+
+.end button {
+    font-size: 1.95vw;
+    font-weight: bold;
+    color: rgba(255, 53, 120, 0.945);
+    text-align: center;
+    text-shadow: 2px 2px 4px rgb(212, 7, 219);
+    margin-top: 1.56vw;
+    background-color: rgb(17, 17, 17);
+    border-radius: 20px;
+}
+
+.end button:hover {
+    background-color: rgba(255, 53, 120, 0.945);
+    color: black;
+    text-shadow: none;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+/* Estilos da Caixa de Diálogo */
+dialog {
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    gap: 8px;
+    padding: 2em;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-image: url('./img/fundo.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+dialog[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+#fecharDialogo {
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: large;
+    font-weight: bold;
+    border-radius: 20px;
+    color: rgba(255, 53, 120, 0.945);
+    text-align: center;
+    text-shadow: 2px 2px 4px rgb(212, 7, 219);
+    margin-top: 20px;
+    background-color: rgb(17, 17, 17);
+}
+
+/* ---------------------------------------------------- */
+
+/* Estilos Otimizados para Celular */
+@media (max-width: 768px) {
+    /* Ajusta os tamanhos e posições para que caibam bem na tela */
+    .img1 img { width: 35vw; }
+    .img2 img { width: 20vw; top: 23vh; left: 30vw; }
+    .img_globo img { width: 35vw; top: -1vh; right: 1vw; transform: rotate(-20deg); }
+    .img_baloes img { width: 55vw; top: 53vh; left: 62vw; }
+    .crianca img { width: 30vw; top: 2vh; left: 5vw; }
+    .crianca_1 img { width: 38vw; top:60vh; right: 65vw; }
+    .laco img { width: 6vw; top: 3vh; left: 18vw; }
+    .balao_idade img { width: 70vw; top: 25vh; left: 50vw; }
+    .balao_brilho img { width: 35vw; top: 30vh; left: 10vw; }
+
+    /* Ajusta o tamanho das fontes no mobile */
+    .texto { font-size: 5vw; }
+    .texto1 { font-size: 4vw; }
+    .end button { font-size: 4vw; }
+}
